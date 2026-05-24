@@ -9,22 +9,30 @@
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="nav-logo">
-            <span class="logo-text-white">The UX</span> <span class="logo-text-orange">Review</span>
-        </div>
-        <div class="nav-links">
-            <a href="#" class="nav-item">HOME</a>
-            <i class="fa-solid fa-star nav-star"></i>
-            <a href="#" class="nav-item">LATEST ARTICLES</a>
-            <i class="fa-solid fa-star nav-star"></i>
-            <a href="#" class="nav-item">AUTHORS</a>
-            <i class="fa-solid fa-star nav-star"></i>
-            <a href="#" class="nav-item">COMMUNITY</a>
-        </div>
-        <a href="#" class="btn-subscribe">SUBSCRIBE NOW</a>
-    </nav>
-                            <!--HOME-->
+    <div class="navbar">
+    <input type="checkbox" id="menu-toggle-check" class="menu-toggle-check">
+    
+    <div class="nav-logo">
+        <span class="logo-text-white">The UX</span> <span class="logo-text-orange">Review</span>
+    </div>
+    
+    <label for="menu-toggle-check" class="menu-toggle-btn">
+        <i class="fa-solid fa-bars icon-bars"></i>
+        <i class="fa-solid fa-xmark icon-close"></i>
+    </label>
+
+    <div class="nav-links">
+        <a href="#" class="nav-item">HOME</a>
+        <i class="fa-solid fa-star nav-star"></i>
+        <a href="#" class="nav-item">LATEST ARTICLES</a>
+        <i class="fa-solid fa-star nav-star"></i>
+        <a href="#" class="nav-item">AUTHORS</a>
+        <i class="fa-solid fa-star nav-star"></i>
+        <a href="#" class="nav-item">COMMUNITY</a>
+    </div>
+    
+    <a href="#" class="btn-subscribe">SUBSCRIBE NOW</a>
+</div>
     <div class="main-container">
         <div class="square"></div>
         <section class="content-section">
@@ -63,8 +71,7 @@
             </div>
         </section>
     </div>
-                            <!--Latest Articles-->
-    <section class="articles-section-wrapper">
+                            <section class="articles-section-wrapper">
     
     <div class="section-header-bar">
         <h2 class="section-title">LATEST ARTICLES</h2>
@@ -193,8 +200,7 @@
 </section>
 
 
-                        <!--Meet The authors-->
-<section class="authors-section-wrapper">
+                        <section class="authors-section-wrapper">
     <div class="authors-container">
         
         <div class="authors-header">
@@ -258,7 +264,6 @@
     </div>
 </section>
 
-<!--Rebellion Sectoin-->
 <section class="rebellion-section-wrapper">
     <div class="rebellion-container">
         
@@ -396,5 +401,15 @@
 
     </div>
 </div>
+
+<script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navbar = document.querySelector('.navbar');
+
+    menuToggle.addEventListener('click', () => {
+        navbar.classList.toggle('nav-active');
+    });
+</script>
+
 </body>
 </html>

@@ -29,7 +29,100 @@ body {
     margin-bottom: 50px;
     z-index: 10;
 }
+/* --- ستايلات الـ Checkbox والزرار الأساسية للشاشات الكبيرة --- */
+.menu-toggle-check {
+    display: none !important;
+}
 
+.menu-toggle-btn {
+    display: none;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    border: 2px solid #ffffff;
+    padding: 8px 14px;
+    background-color: #1a1a1a;
+    box-shadow: 3px 3px 0px #ffffff;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.menu-toggle-btn .icon-close {
+    display: none;
+}
+
+
+/* --- الميديا كويري للشاشات الأقل من 950px --- */
+@media (max-width: 950px) {
+    
+    .navbar {
+        position: relative;
+    }
+
+    .menu-toggle-btn {
+        display: block !important; /* إجبار الزرار على الظهور في الموبايل */
+    }
+
+    /* الـ nav-links هنا متعدلة بالكامل لتدعم الـ Transition والانسيابية */
+    .navbar .nav-links {
+        display: flex !important; /* بنسيب الـ flex شغال */
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #1a1a1a;
+        border-bottom: 4px solid #ffffff;
+        gap: 10px;
+        z-index: 9999;
+
+        /* الخدع السحرية للـ Transition بديل الـ display:none */
+        max-height: 0;        /* القائمة مقفولة وارتفاعها صفر */
+        opacity: 0;           /* مخفية تماماً */
+        overflow: hidden;     /* إخفاء العناصر اللى جواها وهي مقفولة */
+        pointer-events: none; /* عشان المستخدم ميعرفش يدوس على روابط وهي مخفية */
+        padding: 0;           /* تصفير الـ padding وهي مقفولة */
+        
+        /* تأثير الأنيميشن الناعم (0.3 ثانية) */
+        transition: max-height 0.3s ease-in-out, opacity 0.2s ease, padding 0.3s ease;
+    }
+
+    /* إخفاء النجوم الفاصلة في الموبايل */
+    .nav-star {
+        display: none !important;
+    }
+
+    .nav-item {
+        width: 100%;
+        text-align: center;
+        padding: 15px 0;
+        font-size: 18px;
+        color: #ffffff;
+        display: block;
+    }
+
+    .btn-subscribe {
+        display: none !important; /* إخفاء زر الاشتراك الكبير الخارجي */
+    }
+
+    /* ================= تأثير الـ Toggle والـ Transition عند الضغط ================= */
+    
+    /* لما تضغط على الزرار (Checked): القائمة تفتح وتظهر بسلاسة */
+    #menu-toggle-check:checked ~ .nav-links {
+        max-height: 400px;     /* تفتح لارتفاع كافي يشيل كل الروابط */
+        opacity: 1;            /* تظهر بالكامل */
+        pointer-events: auto;  /* تفعيل إمكانية الضغط على الروابط */
+        padding: 20px 0;       /* يرجع الـ padding مكانه عشان التنسيق */
+    }
+
+    /* تبديل شكل الأيقونات من Bars إلى X عند الفتح */
+    #menu-toggle-check:checked ~ .menu-toggle-btn .icon-bars {
+        display: none !important;
+    }
+    
+    #menu-toggle-check:checked ~ .menu-toggle-btn .icon-close {
+        display: block !important;
+    }
+}
 .nav-logo {
     font-weight: 700;
     font-size: 30px;
